@@ -3,27 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhla</title>
+<title>Muhla | Staff document expiry tracker for Qatar companies</title>
+<meta name="description" content="Muhla tracks QID, visa, passport and company licence expiries for Qatar companies and sends reminders 60, 30 and 7 days ahead. Arabic and English. Free pilot for the first ten companies.">
+<meta property="og:title" content="Muhla: never miss a staff renewal">
+<meta property="og:description" content="QID, visa and licence expiry reminders for Qatar companies, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0e);--ink:light-dark(#1c1317,#f3ecee);--mute:light-dark(#6b5a61,#b9a7ae);--m:#8a1538;--m2:light-dark(#6e0f2c,#b0244f);--sand:light-dark(#f4ece2,#24161b);--card:light-dark(#ffffff,#1d1015);--line:light-dark(#e6dcd3,#3a2a30);--red:light-dark(#c62828,#ff6b6b);--amb:light-dark(#b26a00,#ffb547);--grn:light-dark(#2e7d32,#6fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{background:var(--m);color:#fff}
+nav .w{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:22px;display:flex;gap:8px;align-items:baseline}
+.logo small{font-weight:500;opacity:.8;font-size:16px}
+nav .sp{flex:1}
+nav a{text-decoration:none;opacity:.9}
+button,input,select{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--m);color:#fff;font-weight:600;cursor:pointer}
+.btn.l{background:#fff;color:var(--m)}
+.btn.o{background:transparent;border:1.5px solid currentColor;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.hero{background:var(--m);color:#fff;padding:28px 0 56px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:0 0 22px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.board{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.bh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bh h2{font-size:18px;margin:0;flex:1}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--sand);border-radius:10px;padding:8px 10px}
+.sum b{display:block;font-size:24px;line-height:1.1}
+.sum span{font-size:13px;color:var(--mute)}
+.r b{color:var(--red)}.a b{color:var(--amb)}.g b{color:var(--grn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-r{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.t-a{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb)}
+.t-g{background:color-mix(in srgb,var(--grn) 15%,transparent);color:var(--grn)}
+.rm{background:none;border:0;color:var(--mute);cursor:pointer;min-width:44px;min-height:36px;font-size:18px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:8px;margin-top:12px}
+.add input,.add select,.f input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+section{padding:64px 0}
+h2.s{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
+.lead{color:var(--mute);max-width:40em;margin:0 0 28px}
+.fine{background:var(--sand)}
+.fine .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.big{font-size:clamp(52px,9vw,104px);font-weight:700;color:var(--m2);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{border-top:4px solid var(--m);padding-top:14px}
+.step b{display:block;font-size:19px;margin-bottom:6px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.plan.hi{border:2px solid var(--m)}
+.plan h3{margin:0;font-size:20px}
+.price{font-size:40px;font-weight:700;margin:8px 0 0;line-height:1.1}
+.price small{font-size:15px;font-weight:500;color:var(--mute)}
+.plan ul{padding-inline-start:18px;margin:14px 0 0}
+.join{background:var(--m);color:#fff}
+.join .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.f{display:grid;gap:10px}
+.f input{background:#fff;color:#1c1317;border:0}
+.ok{background:rgba(255,255,255,.14);border-radius:12px;padding:14px;margin:0}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero .w,.fine .w,.join .w{grid-template-columns:minmax(0,1fr)}.steps,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hide-s{display:none}nav .links{display:none}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.board tr{transition:background .2s}}
+</style>
 </head>
 <body>
-<header class="top">
+<nav><div class="w">
   <div class="logo">Muhla <small>مهلة</small></div>
   <div class="sp"></div>
-  <span id="coName" class="co"></span>
-  <button id="langBtn" class="ghost" type="button">عربي</button>
-  <button id="outBtn" class="ghost" type="button" hidden data-t="signOut">Sign out</button>
-</header>
+  <span class="links"><a href="#how" data-t="nHow">How it works</a> · <a href="#pricing" data-t="nPrice">Pricing</a> · <a href="app/" data-t="nApp">Sign in</a></span>
+  <button class="btn l" id="lang" type="button">عربي</button>
+</div></nav>
 
-<main id="app"><p class="pad" data-t="loading">Loading…</p></main>
+<header class="hero"><div class="w">
+  <div>
+    <h1 data-t="h1">Never miss a staff renewal again.</h1>
+    <p data-t="hp">Muhla tracks every QID, visa, passport and company licence your team holds, and warns you 60, 30 and 7 days before anything expires. In Arabic or English, for a few riyals a day.</p>
+    <div class="ctas">
+      <a class="btn l" href="#join" style="display:inline-flex;align-items:center;text-decoration:none" data-t="c1">Join the free pilot</a>
+      <a class="btn o" href="#pricing" style="display:inline-flex;align-items:center;text-decoration:none" data-t="c2">See pricing</a>
+    </div>
+  </div>
+  <div class="board" aria-label="Demo">
+    <div class="bh"><h2 data-t="bt">Your team's papers</h2>
+      <select id="flt" aria-label="Filter"><option value="all" data-t="fa">All</option><option value="soon" data-t="fs">Next 60 days</option></select>
+    </div>
+    <div class="sum">
+      <div class="r"><b id="cR">0</b><span data-t="sR">Expired or under 7 days</span></div>
+      <div class="a"><b id="cA">0</b><span data-t="sA">Within 60 days</span></div>
+      <div class="g"><b id="cG">0</b><span data-t="sG">All clear</span></div>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th data-t="th1">Name</th><th data-t="th2">Document</th><th class="hide-s" data-t="th3">Expires</th><th data-t="th4">Status</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <form class="add" id="add">
+      <input id="nName" required placeholder="Name" data-p="pN" aria-label="Name">
+      <select id="nDoc" aria-label="Document"></select>
+      <input id="nDate" type="date" required aria-label="Expiry date">
+      <button class="btn" type="submit" data-t="addB">Add</button>
+    </form>
+    <p class="note"><span data-t="demo">Sample staff, try adding someone. Nothing here is saved.</span> <button class="rm" type="button" id="reset" style="font-size:13px;min-width:0;text-decoration:underline" data-t="rst">Reset demo</button></p>
+  </div>
+</div></header>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<section class="fine"><div class="w">
+  <div class="big">QR10,000</div>
+  <div>
+    <h2 class="s" data-t="fT">One missed residence permit step can cost more than three years of Muhla.</h2>
+    <p class="lead" style="margin:0" data-t="fP">Qatar's Ministry of Interior can fine a company QR10,000 for not completing a new employee's residence permit within 30 days. Muhla keeps every date in one place and tells you in time.</p>
+  </div>
+</div></section>
+
+<section id="how"><div class="w">
+  <h2 class="s" data-t="hT">Set up in one afternoon.</h2>
+  <p class="lead" data-t="hL">Send your staff list in any format. We load it for you, and the reminders start the same day.</p>
+  <div class="steps">
+    <div class="step"><b data-t="s1">1. Send your list</b><span data-t="s1p">Excel, a photo of the paperwork, or a WhatsApp message. We enter it.</span></div>
+    <div class="step"><b data-t="s2">2. Get warned early</b><span data-t="s2p">Email and WhatsApp alerts at 60, 30 and 7 days, to you and whoever handles renewals.</span></div>
+    <div class="step"><b data-t="s3">3. Run leave in one place</b><span data-t="s3p">Leave balances, requests and work-from-home days, with a monthly salary file for your bank.</span></div>
+  </div>
+</div></section>
+
+<section id="pricing" style="background:var(--sand)"><div class="w">
+  <h2 class="s" data-t="pT">Simple monthly plans.</h2>
+  <p class="lead" data-t="pL">Pay monthly, or yearly with two months free. Cancel any time.</p>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="join" id="join"><div class="w">
+  <div>
+    <h2 class="s" data-t="jT">Ten companies get Muhla free this month.</h2>
+    <p data-t="jP">We're onboarding our first ten Qatar companies at no cost in return for honest feedback. Leave your details and we'll get in touch.</p>
+    <p style="opacity:.85;font-size:14px" data-t="jE">Or write to ahmad@mrrobicheauxe.com</p>
+  </div>
+  <form class="f" id="joinF">
+    <input id="jName" required maxlength="120" placeholder="Your name" data-p="pY" aria-label="Your name">
+    <input id="jCo" required maxlength="160" placeholder="Company" data-p="pC" aria-label="Company">
+    <input id="jPh" required maxlength="160" placeholder="Mobile or email" data-p="pM" aria-label="Mobile or email">
+    <input id="jSt" maxlength="20" inputmode="numeric" placeholder="How many staff?" data-p="pS" aria-label="How many staff">
+    <button class="btn l" type="submit" data-t="jB">Request a pilot place</button>
+    <p class="ok" id="jOk" hidden data-t="jOk">Thank you. We will contact you within one working day.</p>
+    <p class="ok" id="jErr" hidden data-t="jErr">Something went wrong. Please write to ahmad@mrrobicheauxe.com.</p>
+  </form>
+</div></section>
+
+<footer><div class="w">Muhla · <span data-t="ft">Built in Doha</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script src="app/config.js"></script>
+<script>
+{
+const T={
+ en:{},
+ ar:{nApp:"تسجيل الدخول",nHow:"كيف تعمل",nPrice:"الأسعار",h1:"لا تفوّت تجديد أوراق موظفيك بعد اليوم.",hp:"مهلة تتابع كل بطاقة شخصية وتأشيرة وجواز سفر ورخصة لشركتك، وتنبّهك قبل الانتهاء بستين يوماً وثلاثين يوماً وسبعة أيام. بالعربية أو الإنجليزية، بريالات قليلة في اليوم.",c1:"انضم للتجربة المجانية",c2:"الأسعار",bt:"أوراق فريقك",fa:"الكل",fs:"خلال ٦٠ يوماً",sR:"منتهية أو خلال ٧ أيام",sA:"خلال ٦٠ يوماً",sG:"سليمة",th1:"الاسم",th2:"المستند",th3:"ينتهي في",th4:"الحالة",addB:"إضافة",demo:"بيانات تجريبية، جرّب إضافة موظف. لا يُحفظ شيء هنا.",rst:"إعادة العرض",fT:"خطوة واحدة فائتة في إقامة موظف قد تكلّف أكثر من ثلاث سنوات من مهلة.",fP:"يمكن لوزارة الداخلية تغريم الشركة عشرة آلاف ريال إذا لم تُستكمل إجراءات إقامة الموظف الجديد خلال ثلاثين يوماً. مهلة تجمع كل المواعيد في مكان واحد وتنبّهك في الوقت المناسب.",hT:"جاهزة في عصر واحد.",hL:"أرسل قائمة موظفيك بأي شكل، ونحن ندخلها، وتبدأ التنبيهات في اليوم نفسه.",s1:"١. أرسل القائمة",s1p:"ملف إكسل أو صورة للأوراق أو رسالة واتساب، ونحن ندخلها.",s2:"٢. تنبيه مبكر",s2p:"تنبيهات بالبريد والواتساب قبل ٦٠ و٣٠ و٧ أيام، لك ولمن يتابع التجديد.",s3:"٣. الإجازات في مكان واحد",s3p:"أرصدة الإجازات وطلباتها وأيام العمل من المنزل، مع ملف رواتب شهري للبنك.",pT:"باقات شهرية بسيطة.",pL:"ادفع شهرياً، أو سنوياً مع شهرين مجاناً. الإلغاء متاح في أي وقت.",jT:"عشر شركات تحصل على مهلة مجاناً هذا الشهر.",jP:"نضيف أول عشر شركات في قطر بلا تكلفة مقابل رأيهم الصريح. اترك بياناتك وسنتواصل معك.",jE:"أو راسلنا على ahmad@mrrobicheauxe.com",jB:"اطلب مكاناً في التجربة",jOk:"شكراً لك. سنتواصل معك خلال يوم عمل واحد.",jErr:"حدث خطأ. يرجى مراسلتنا على ahmad@mrrobicheauxe.com.",pS:"كم عدد الموظفين؟",ft:"صُنعت في الدوحة",pN:"الاسم",pY:"اسمك",pC:"الشركة",pM:"الجوال أو البريد"}
+};
+const DOCS={en:["QID","Visa","Passport","Health card","Driving licence","Company CR"],ar:["البطاقة الشخصية","التأشيرة","جواز السفر","البطاقة الصحية","رخصة القيادة","السجل التجاري"]};
+const PLANS=[{n:["Starter","الأساسية"],p:149,s:["Up to 10 staff","حتى ١٠ موظفين"],f:[["Expiry tracking and alerts","متابعة الانتهاء والتنبيهات"],["Email reminders","تذكير بالبريد"]]},{n:["Team","الفريق"],p:299,hi:1,s:["Up to 30 staff","حتى ٣٠ موظفاً"],f:[["Everything in Starter","كل ما في الأساسية"],["WhatsApp alerts","تنبيهات واتساب"],["Leave and work-from-home","الإجازات والعمل من المنزل"]]},{n:["Business","الأعمال"],p:599,s:["Up to 75 staff","حتى ٧٥ موظفاً"],f:[["Everything in Team","كل ما في الفريق"],["Attendance on your office network","الحضور عبر شبكة المكتب"],["Monthly salary file for your bank","ملف رواتب شهري للبنك"]]}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const plus=n=>{const d=today();d.setDate(d.getDate()+n);return ymd(d)};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const seed=()=>[{n:"Rashid Khan",d:0,e:plus(-3)},{n:"Maria Santos",d:1,e:plus(5)},{n:"Omar Haddad",d:2,e:plus(24)},{n:"Priya Nair",d:3,e:plus(51)},{n:"Company",d:5,e:plus(38)},{n:"Samuel Okoro",d:0,e:plus(190)},{n:"Lina Mansour",d:4,e:plus(320)}];
+let S={lang:"en",flt:"all",rows:seed()};
+const EN={};document.querySelectorAll("[data-t]").forEach(e=>EN[e.dataset.t]=e.textContent);document.querySelectorAll("[data-p]").forEach(e=>EN[e.dataset.p]=e.placeholder);
+const tr=k=>S.lang==="ar"&&T.ar[k]?T.ar[k]:EN[k];
+const days=e=>Math.round((parse(e)-today())/864e5);
+function status(n){const ar=S.lang==="ar";if(n<0)return["t-r",ar?"منتهية منذ "+(-n)+" يوم":"Expired "+(-n)+"d ago"];if(n<=7)return["t-r",ar?"خلال "+n+" أيام":"In "+n+" days"];if(n<=60)return["t-a",ar?"خلال "+n+" يوماً":"In "+n+" days"];return["t-g",ar?"سليمة":"All clear"]}
+function draw(){
+ const L=S.lang==="ar"?1:0;
+ document.documentElement.lang=S.lang;document.documentElement.dir=L?"rtl":"ltr";
+ $("lang").textContent=L?"English":"عربي";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));
+ document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=tr(e.dataset.p));
+ const docs=DOCS[S.lang];const sel=$("nDoc"),cur=sel.value;sel.innerHTML=docs.map((d,i)=>`<option value="${i}">${d}</option>`).join("");if(cur)sel.value=cur;
+ $("flt").value=S.flt;
+ const all=S.rows.map((r,i)=>({...r,i,n2:days(r.e)})).sort((a,b)=>a.n2-b.n2);
+ $("cR").textContent=all.filter(r=>r.n2<=7).length;$("cA").textContent=all.filter(r=>r.n2>7&&r.n2<=60).length;$("cG").textContent=all.filter(r=>r.n2>60).length;
+ const show=S.flt==="soon"?all.filter(r=>r.n2<=60):all;
+ $("rows").innerHTML=show.map(r=>{const[c,t]=status(r.n2);const nm=r.n==="Company"?(L?"الشركة":"Company"):r.n;return `<tr><td>${esc(nm)}</td><td>${docs[r.d]}</td><td class="hide-s">${esc(r.e)}</td><td><span class="tag ${c}">${t}</span></td><td><button class="rm" type="button" data-i="${r.i}" aria-label="Remove">×</button></td></tr>`}).join("");
+ $("plans").innerHTML=PLANS.map(p=>`<div class="plan${p.hi?" hi":""}"><h3>${p.n[L]}</h3><div class="price">${p.p} <small>${L?"ريال شهرياً":"QAR a month"}</small></div><div style="color:var(--mute)">${p.s[L]}</div><ul>${p.f.map(f=>`<li>${f[L]}</li>`).join("")}</ul></div>`).join("");
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+$("lang").addEventListener("click",()=>{S.lang=S.lang==="ar"?"en":"ar";draw()});
+$("flt").addEventListener("change",e=>{S.flt=e.target.value;draw()});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;S.rows.splice(+b.dataset.i,1);draw()});
+$("add").addEventListener("submit",e=>{e.preventDefault();const n=$("nName").value.trim(),d=$("nDate").value;if(!n||!d)return;S.rows.push({n,d:+$("nDoc").value,e:d});$("nName").value="";$("nDate").value="";draw()});
+$("reset").addEventListener("click",()=>{S.rows=seed();S.flt="all";draw()});
+$("joinF").addEventListener("submit",async e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;$("jErr").hidden=true;
+ try{const sb=supabase.createClient(MUHLA_CONFIG.url,MUHLA_CONFIG.key);const{error}=await sb.from("pilot_requests").insert({name:$("jName").value.trim(),company:$("jCo").value.trim(),contact:$("jPh").value.trim(),staff_count:$("jSt").value.trim()||null,lang:S.lang});
+ if(error)throw error;e.target.reset();$("jOk").hidden=false}catch(err){console.error(err);$("jErr").hidden=false}finally{b.disabled=false}});
+const start=d=>{if(d&&d.rows)S=Object.assign(S,d);$("nDate").value=plus(30);draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
 </body>
 </html>
