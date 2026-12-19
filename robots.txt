@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrrobicheaux0bat.github.io/muhla/sitemap.xml
