@@ -1,0 +1,32 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0e);--ink:light-dark(#1c1317,#f3ecee);--mute:light-dark(#6b5a61,#b9a7ae);--m:#8a1538;--sand:light-dark(#f4ece2,#24161b);--line:light-dark(#e6dcd3,#3a2a30);--amb:light-dark(#b26a00,#ffb547)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+nav{background:var(--m);color:#fff}
+nav .w{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.logo{font-weight:700;font-size:22px}
+.logo small{font-weight:500;opacity:.8;font-size:16px;margin-inline-start:6px}
+.sp{flex:1}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+main{padding:36px 0 56px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.15;margin:0 0 10px}
+h2{font-size:22px;margin:34px 0 8px}
+.lede{font-size:19px;color:var(--mute);margin:0 0 20px}
+.upd{font-size:14px;color:var(--mute)}
+.box{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.box strong{display:block;margin-bottom:4px}
+ol li,ul li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.cta{background:var(--m);color:#fff;border-radius:16px;padding:24px;margin:36px 0 0}
+.cta h2{margin-top:0}
+.cta a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:var(--m);font-weight:600;text-decoration:none;margin-top:8px}
+.ar{direction:rtl;text-align:right;border-top:1px solid var(--line);margin-top:40px;padding-top:10px}
+.src{font-size:14px;color:var(--mute)}
+.src li{margin:4px 0}
+.list a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none}
+.list a strong{display:block;font-size:19px}
+.list a span{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
