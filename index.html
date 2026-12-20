@@ -55,6 +55,7 @@ section{padding:64px 0}
 h2.s{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
 .lead{color:var(--mute);max-width:40em;margin:0 0 28px}
 .fine{background:var(--sand)}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .fine .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
 .big{font-size:clamp(52px,9vw,104px);font-weight:700;color:var(--m2);line-height:1}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -74,7 +75,7 @@ h2.s{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
 .ok{background:rgba(255,255,255,.14);border-radius:12px;padding:14px;margin:0}
 footer{padding:28px 0;color:var(--mute);font-size:14px}
 [hidden]{display:none!important}
-@media(max-width:900px){.hero .w,.fine .w,.join .w{grid-template-columns:minmax(0,1fr)}.steps,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rw,.hero .w,.fine .w,.join .w{grid-template-columns:minmax(0,1fr)}.steps,.plans{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hide-s{display:none}nav .links{display:none}table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.board tr{transition:background .2s}}
 </style>
@@ -137,6 +138,12 @@ footer{padding:28px 0;color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
+<section id="renew"><div class="w rw">
+  <div><h2 class="s" data-t="rT">Or let us renew it for you.</h2>
+  <p class="lead" style="margin:0" data-t="rP">Press "Renew it for me" next to any document. Our team calls you, collects what is needed and handles the renewal. Government fees are paid at cost, plus a service fee we confirm with you before we start.</p></div>
+  <div class="board" style="box-shadow:none;border:1px solid var(--line)"><b data-t="rB1">QID, visa, health card or company CR</b><p class="note" data-t="rB2">One tap from the reminder. No queues, no chasing.</p></div>
+</div></section>
+
 <section id="pricing" style="background:var(--sand)"><div class="w">
   <h2 class="s" data-t="pT">Simple monthly plans.</h2>
   <p class="lead" data-t="pL">Pay monthly, or yearly with two months free. Cancel any time.</p>
@@ -168,7 +175,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px}
 {
 const T={
  en:{},
- ar:{nApp:"تسجيل الدخول",nHow:"كيف تعمل",nPrice:"الأسعار",h1:"لا تفوّت تجديد أوراق موظفيك بعد اليوم.",hp:"مهلة تتابع كل بطاقة شخصية وتأشيرة وجواز سفر ورخصة لشركتك، وتنبّهك قبل الانتهاء بستين يوماً وثلاثين يوماً وسبعة أيام. بالعربية أو الإنجليزية، بريالات قليلة في اليوم.",c1:"انضم للتجربة المجانية",c2:"الأسعار",bt:"أوراق فريقك",fa:"الكل",fs:"خلال ٦٠ يوماً",sR:"منتهية أو خلال ٧ أيام",sA:"خلال ٦٠ يوماً",sG:"سليمة",th1:"الاسم",th2:"المستند",th3:"ينتهي في",th4:"الحالة",addB:"إضافة",demo:"بيانات تجريبية، جرّب إضافة موظف. لا يُحفظ شيء هنا.",rst:"إعادة العرض",fT:"خطوة واحدة فائتة في إقامة موظف قد تكلّف أكثر من ثلاث سنوات من مهلة.",fP:"يمكن لوزارة الداخلية تغريم الشركة عشرة آلاف ريال إذا لم تُستكمل إجراءات إقامة الموظف الجديد خلال ثلاثين يوماً. مهلة تجمع كل المواعيد في مكان واحد وتنبّهك في الوقت المناسب.",hT:"جاهزة في عصر واحد.",hL:"أرسل قائمة موظفيك بأي شكل، ونحن ندخلها، وتبدأ التنبيهات في اليوم نفسه.",s1:"١. أرسل القائمة",s1p:"ملف إكسل أو صورة للأوراق أو رسالة واتساب، ونحن ندخلها.",s2:"٢. تنبيه مبكر",s2p:"تنبيهات بالبريد والواتساب قبل ٦٠ و٣٠ و٧ أيام، لك ولمن يتابع التجديد.",s3:"٣. الإجازات في مكان واحد",s3p:"أرصدة الإجازات وطلباتها وأيام العمل من المنزل، مع ملف رواتب شهري للبنك.",pT:"باقات شهرية بسيطة.",pL:"ادفع شهرياً، أو سنوياً مع شهرين مجاناً. الإلغاء متاح في أي وقت.",jT:"عشر شركات تحصل على مهلة مجاناً هذا الشهر.",jP:"نضيف أول عشر شركات في قطر بلا تكلفة مقابل رأيهم الصريح. اترك بياناتك وسنتواصل معك.",jE:"أو راسلنا على ahmad@mrrobicheauxe.com",jB:"اطلب مكاناً في التجربة",jOk:"شكراً لك. سنتواصل معك خلال يوم عمل واحد.",jErr:"حدث خطأ. يرجى مراسلتنا على ahmad@mrrobicheauxe.com.",pS:"كم عدد الموظفين؟",ft:"صُنعت في الدوحة",pN:"الاسم",pY:"اسمك",pC:"الشركة",pM:"الجوال أو البريد"}
+ ar:{rT:"أو دعنا نجدّدها عنك.",rP:"اضغط \"جدّدها عني\" بجانب أي مستند. يتصل بك فريقنا، ويجمع المطلوب، ويتولّى التجديد. الرسوم الحكومية بتكلفتها الفعلية، مع رسوم خدمة نؤكدها معك قبل البدء.",rB1:"البطاقة الشخصية أو التأشيرة أو البطاقة الصحية أو السجل التجاري",rB2:"نقرة واحدة من التذكير. بلا طوابير ولا متابعة.",nApp:"تسجيل الدخول",nHow:"كيف تعمل",nPrice:"الأسعار",h1:"لا تفوّت تجديد أوراق موظفيك بعد اليوم.",hp:"مهلة تتابع كل بطاقة شخصية وتأشيرة وجواز سفر ورخصة لشركتك، وتنبّهك قبل الانتهاء بستين يوماً وثلاثين يوماً وسبعة أيام. بالعربية أو الإنجليزية، بريالات قليلة في اليوم.",c1:"انضم للتجربة المجانية",c2:"الأسعار",bt:"أوراق فريقك",fa:"الكل",fs:"خلال ٦٠ يوماً",sR:"منتهية أو خلال ٧ أيام",sA:"خلال ٦٠ يوماً",sG:"سليمة",th1:"الاسم",th2:"المستند",th3:"ينتهي في",th4:"الحالة",addB:"إضافة",demo:"بيانات تجريبية، جرّب إضافة موظف. لا يُحفظ شيء هنا.",rst:"إعادة العرض",fT:"خطوة واحدة فائتة في إقامة موظف قد تكلّف أكثر من ثلاث سنوات من مهلة.",fP:"يمكن لوزارة الداخلية تغريم الشركة عشرة آلاف ريال إذا لم تُستكمل إجراءات إقامة الموظف الجديد خلال ثلاثين يوماً. مهلة تجمع كل المواعيد في مكان واحد وتنبّهك في الوقت المناسب.",hT:"جاهزة في عصر واحد.",hL:"أرسل قائمة موظفيك بأي شكل، ونحن ندخلها، وتبدأ التنبيهات في اليوم نفسه.",s1:"١. أرسل القائمة",s1p:"ملف إكسل أو صورة للأوراق أو رسالة واتساب، ونحن ندخلها.",s2:"٢. تنبيه مبكر",s2p:"تنبيهات بالبريد والواتساب قبل ٦٠ و٣٠ و٧ أيام، لك ولمن يتابع التجديد.",s3:"٣. الإجازات في مكان واحد",s3p:"أرصدة الإجازات وطلباتها وأيام العمل من المنزل، مع ملف رواتب شهري للبنك.",pT:"باقات شهرية بسيطة.",pL:"ادفع شهرياً، أو سنوياً مع شهرين مجاناً. الإلغاء متاح في أي وقت.",jT:"عشر شركات تحصل على مهلة مجاناً هذا الشهر.",jP:"نضيف أول عشر شركات في قطر بلا تكلفة مقابل رأيهم الصريح. اترك بياناتك وسنتواصل معك.",jE:"أو راسلنا على ahmad@mrrobicheauxe.com",jB:"اطلب مكاناً في التجربة",jOk:"شكراً لك. سنتواصل معك خلال يوم عمل واحد.",jErr:"حدث خطأ. يرجى مراسلتنا على ahmad@mrrobicheauxe.com.",pS:"كم عدد الموظفين؟",ft:"صُنعت في الدوحة",pN:"الاسم",pY:"اسمك",pC:"الشركة",pM:"الجوال أو البريد"}
 };
 const DOCS={en:["QID","Visa","Passport","Health card","Driving licence","Company CR"],ar:["البطاقة الشخصية","التأشيرة","جواز السفر","البطاقة الصحية","رخصة القيادة","السجل التجاري"]};
 const PLANS=[{n:["Starter","الأساسية"],p:149,s:["Up to 10 staff","حتى ١٠ موظفين"],f:[["Expiry tracking and alerts","متابعة الانتهاء والتنبيهات"],["Email reminders","تذكير بالبريد"]]},{n:["Team","الفريق"],p:299,hi:1,s:["Up to 30 staff","حتى ٣٠ موظفاً"],f:[["Everything in Starter","كل ما في الأساسية"],["WhatsApp alerts","تنبيهات واتساب"],["Leave and work-from-home","الإجازات والعمل من المنزل"]]},{n:["Business","الأعمال"],p:599,s:["Up to 75 staff","حتى ٧٥ موظفاً"],f:[["Everything in Team","كل ما في الفريق"],["Attendance on your office network","الحضور عبر شبكة المكتب"],["Monthly salary file for your bank","ملف رواتب شهري للبنك"]]}];

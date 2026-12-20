@@ -23,6 +23,8 @@ window.MUHLA_I18N = {
     confirmDel:"Delete this? This can't be undone.",
     dExpired:d=>`Expired ${d} days ago`, dToday:"Expires today", dIn:d=>`In ${d} days`, dOk:"All clear",
     docTypes:{qid:"QID",visa:"Visa",passport:"Passport",health_card:"Health card",driving_licence:"Driving licence",company_cr:"Company CR",trade_licence:"Trade licence",computer_card:"Establishment card",other:"Other"},
+    renew:"Renew it for me", renewReq:"Renewal requested", renewTitle:"We handle the renewal", renewHelp:"Our team contacts you, collects what is needed and handles the renewal. Government fees are paid at cost, plus a service fee we confirm with you first.", renewPhone:"Best mobile number to reach you", renewNote:"Anything we should know (optional)", renewSend:"Send request", renewSent:"Request sent. We will call you within one working day.",
+    sampleTitle:"See Muhla working in one click", sampleHelp:"Add five sample staff with documents expiring at different times. Remove them whenever you like.", sampleAdd:"Add sample staff", sampleRemove:"Remove sample staff", sampleDone:"Sample staff added", sampleGone:"Sample staff removed",
     inactive:"Left the company", badRange:"The end date is before the start date.", markLeft:"Mark as left", markBack:"Mark as active"
   },
   ar: {
@@ -49,6 +51,8 @@ window.MUHLA_I18N = {
     confirmDel:"حذف هذا؟ لا يمكن التراجع.",
     dExpired:d=>`منتهية منذ ${d} يوم`, dToday:"تنتهي اليوم", dIn:d=>`خلال ${d} يوم`, dOk:"سليمة",
     docTypes:{qid:"البطاقة الشخصية",visa:"التأشيرة",passport:"جواز السفر",health_card:"البطاقة الصحية",driving_licence:"رخصة القيادة",company_cr:"السجل التجاري",trade_licence:"الرخصة التجارية",computer_card:"بطاقة المنشأة",other:"أخرى"},
+    renew:"جدّدها عني", renewReq:"طلب التجديد مُرسل", renewTitle:"نتولّى التجديد عنك", renewHelp:"يتواصل معك فريقنا، ويجمع المطلوب، ويتولّى التجديد. الرسوم الحكومية بتكلفتها الفعلية، مع رسوم خدمة نؤكدها معك مسبقاً.", renewPhone:"أفضل رقم جوال للتواصل", renewNote:"ملاحظات (اختياري)", renewSend:"إرسال الطلب", renewSent:"تم إرسال الطلب. سنتصل بك خلال يوم عمل واحد.",
+    sampleTitle:"شاهد مهلة تعمل بنقرة واحدة", sampleHelp:"أضف خمسة موظفين تجريبيين بمستندات تنتهي في أوقات مختلفة، واحذفهم متى شئت.", sampleAdd:"إضافة موظفين تجريبيين", sampleRemove:"حذف الموظفين التجريبيين", sampleDone:"تمت إضافة الموظفين التجريبيين", sampleGone:"تم حذف الموظفين التجريبيين",
     inactive:"غادر الشركة", badRange:"تاريخ النهاية قبل تاريخ البداية.", markLeft:"تسجيل كمغادر", markBack:"إعادة كنشط"
   }
 };

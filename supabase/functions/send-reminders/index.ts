@@ -44,7 +44,26 @@ Deno.serve(async (req) => {
       leadMail = leads.length;
     } catch (e) { return Response.json({ ok: false, leads_error: (e as Error).message }, { status: 500 }); }
   }
-  if (new URL(req.url).searchParams.get("mode") === "leads") return Response.json({ ok: true, leads: leadMail });
+  // Renewal service requests from inside the app also go to the owner.
+  const { data: rens } = await db.from("renewal_requests")
+    .select("id, contact_phone, note, created_at, requested_by, companies(name), documents(doc_type, expires_on, employees(full_name))")
+    .is("notified_at", null).order("created_at");
+  let renMail = 0;
+  if (rens?.length) {
+    const rowsR = [];
+    for (const r of rens as any[]) {
+      const u = await db.auth.admin.getUserById(r.requested_by);
+      rowsR.push(`<tr><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(r.companies?.name)}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(r.documents?.employees?.full_name ?? "Company")}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(TYPES[r.documents?.doc_type] ?? "")}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(r.documents?.expires_on)}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(r.contact_phone)}<br>${esc(u.data?.user?.email ?? "")}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(r.note ?? "")}</td></tr>`);
+    }
+    try {
+      await mail.sendMail({ from: `Muhla <${user}>`, to: OWNER, subject: `Muhla: ${rens.length} renewal request(s) to handle`,
+        html: `<div style="font-family:Arial,sans-serif"><h2 style="color:#8a1538">Renewal requests</h2><p>A customer asked Muhla to handle these renewals. Call them within one working day.</p><table style="border-collapse:collapse;font-size:14px"><tr><th align="left" style="padding:6px 10px">Company</th><th align="left" style="padding:6px 10px">Person</th><th align="left" style="padding:6px 10px">Document</th><th align="left" style="padding:6px 10px">Expires</th><th align="left" style="padding:6px 10px">Contact</th><th align="left" style="padding:6px 10px">Note</th></tr>${rowsR.join("")}</table></div>`,
+        text: `${rens.length} renewal request(s). Open your Muhla inbox in HTML view for details.` });
+      await db.from("renewal_requests").update({ notified_at: new Date().toISOString() }).in("id", rens.map((r: any) => r.id));
+      renMail = rens.length;
+    } catch (e) { return Response.json({ ok: false, renewals_error: (e as Error).message }, { status: 500 }); }
+  }
+  if (new URL(req.url).searchParams.get("mode") === "leads") return Response.json({ ok: true, leads: leadMail, renewals: renMail });
 
   const today = qatarToday();
   const horizon = new Date(Date.parse(today + "T00:00:00Z") + 60 * 864e5).toISOString().slice(0, 10);

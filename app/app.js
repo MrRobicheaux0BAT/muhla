@@ -4,9 +4,10 @@ const I = window.MUHLA_I18N;
 const $ = id => document.getElementById(id);
 const app = $("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const S = { lang: localStorage.getItem("muhla.lang") || "en", tab: "dash", user: null, company: null, emp: [], docs: [], leave: [], authMode: "in" };
+const S = { lang: localStorage.getItem("muhla.lang") || "en", tab: "dash", user: null, company: null, emp: [], docs: [], leave: [], ren: [], authMode: "in" };
 const t = k => I[S.lang][k] ?? I.en[k] ?? k;
 const DOCS = Object.keys(I.en.docTypes);
+const SAMPLE = "Sample: ";
 
 // Dates are handled as local calendar days.
 const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
@@ -90,13 +91,14 @@ function viewNewCompany() {
 
 async function loadAll() {
   const cid = S.company.id;
-  const [e, d, l] = await Promise.all([
+  const [e, d, l, rn] = await Promise.all([
     sb.from("employees").select("*").eq("company_id", cid).order("full_name"),
     sb.from("documents").select("*").eq("company_id", cid).order("expires_on"),
-    sb.from("leave_requests").select("*").eq("company_id", cid).order("start_date", { ascending: false })
+    sb.from("leave_requests").select("*").eq("company_id", cid).order("start_date", { ascending: false }),
+    sb.from("renewal_requests").select("id, document_id, status").eq("company_id", cid)
   ]);
-  for (const r of [e, d, l]) if (r.error) throw r.error;
-  S.emp = e.data; S.docs = d.data; S.leave = l.data;
+  for (const r of [e, d, l, rn]) if (r.error) throw r.error;
+  S.emp = e.data; S.docs = d.data; S.leave = l.data; S.ren = rn.data;
 }
 
 // ---------- Main view ----------
@@ -110,9 +112,35 @@ const activeDocs = () => S.docs.filter(d => !d.employee_id || S.emp.find(e => e.
 
 function docRows(list) {
   return list.map(d => `<tr><td>${esc(empName(d.employee_id))}</td><td>${esc(docName(d))}</td><td class="hide-s">${esc(d.expires_on)}</td><td>${badge(d.expires_on)}</td>
-    <td><button class="link" type="button" data-deldoc="${esc(d.id)}">${esc(t("del"))}</button></td></tr>`).join("");
+    <td>${S.ren.some(r => r.document_id === d.id && (r.status === "new" || r.status === "in_progress")) ? `<span class="tag t-m">${esc(t("renewReq"))}</span>` : `<button class="btn sm" type="button" data-renew="${esc(d.id)}">${esc(t("renew"))}</button>`}
+    <button class="link" type="button" data-deldoc="${esc(d.id)}">${esc(t("del"))}</button></td></tr>`).join("");
+}
+function bindRenew(root) {
+  root.querySelectorAll("[data-renew]").forEach(b => b.onclick = () => openRenew(b.dataset.renew));
+}
+function openRenew(docId) {
+  const d = S.docs.find(x => x.id === docId); if (!d) return;
+  let dlg = $("renewDlg"); if (dlg) dlg.remove();
+  dlg = document.createElement("dialog"); dlg.id = "renewDlg";
+  dlg.innerHTML = `<form method="dialog" id="rnF"><h2>${esc(t("renewTitle"))}</h2>
+    <p><b>${esc(empName(d.employee_id))}</b> · ${esc(docName(d))} · ${esc(d.expires_on)}</p>
+    <p class="muted">${esc(t("renewHelp"))}</p>
+    <label for="rnP">${esc(t("renewPhone"))}</label><input id="rnP" inputmode="tel" maxlength="40" required>
+    <label for="rnN">${esc(t("renewNote"))}</label><input id="rnN" maxlength="500">
+    <p class="err" id="rnErr"></p>
+    <div class="row"><button class="btn" type="submit" value="send">${esc(t("renewSend"))}</button><button class="btn sec" type="button" id="rnC">${esc(t("cancel"))}</button></div></form>`;
+  document.body.appendChild(dlg);
+  $("rnC").onclick = () => dlg.close();
+  $("rnF").onsubmit = async ev => {
+    ev.preventDefault();
+    const { data, error } = await sb.from("renewal_requests").insert({ company_id: S.company.id, document_id: d.id, contact_phone: $("rnP").value.trim(), note: $("rnN").value.trim() || null }).select("id, document_id, status").single();
+    if (error) return ($("rnErr").textContent = error.message);
+    S.ren.push(data); dlg.close(); toast(t("renewSent")); viewMain();
+  };
+  dlg.showModal();
 }
 function bindDocDeletes(root) {
+  bindRenew(root);
   root.querySelectorAll("[data-deldoc]").forEach(b => b.onclick = async () => {
     if (!confirm(t("confirmDel"))) return;
     const { error } = await sb.from("documents").delete().eq("id", b.dataset.deldoc);
@@ -131,8 +159,31 @@ function paneDash() {
     <div class="stat a"><b>${c.a30}</b><span>${esc(t("s30"))}</span></div>
     <div class="stat a"><b>${c.a60}</b><span>${esc(t("s60"))}</span></div>
     <div class="stat g"><b>${c.g}</b><span>${esc(t("sOk"))}</span></div></div>
-    <div class="card"><h2>${esc(t("upcoming"))}</h2>${soon.length ? docTable(soon) : `<p class="muted">${esc(t("nothingSoon"))}</p>`}</div>`;
+    <div class="card"><h2>${esc(t("upcoming"))}</h2>${soon.length ? docTable(soon) : `<p class="muted">${esc(t("nothingSoon"))}</p>`}</div>
+    ${S.emp.some(e => e.full_name.startsWith(SAMPLE)) ? `<p><button class="link" type="button" id="smpRm">${esc(t("sampleRemove"))}</button></p>`
+      : S.emp.length === 0 ? `<div class="card"><h2>${esc(t("sampleTitle"))}</h2><p class="muted">${esc(t("sampleHelp"))}</p><button class="btn sec" type="button" id="smpAdd">${esc(t("sampleAdd"))}</button></div>` : ""}`;
   bindDocDeletes($("pane"));
+  const add = $("smpAdd"), rm = $("smpRm");
+  if (add) add.onclick = async () => {
+    add.disabled = true;
+    try {
+      const people = [["Rashid Khan","Driver","qid",-4],["Maria Santos","Accountant","visa",6],["Omar Haddad","Sales","passport",25],["Priya Nair","Admin","health_card",48],["Samuel Okoro","Technician","qid",200]];
+      const { data: es, error } = await sb.from("employees").insert(people.map(p => ({ company_id: S.company.id, full_name: SAMPLE + p[0], job_title: p[1] }))).select();
+      if (error) throw error;
+      const plus = n => { const x = today(); x.setDate(x.getDate() + n); return ymd(x); };
+      const docs = es.map(e => { const p = people.find(q => SAMPLE + q[0] === e.full_name); return { company_id: S.company.id, employee_id: e.id, doc_type: p[2], expires_on: plus(p[3]) }; });
+      docs.push({ company_id: S.company.id, employee_id: null, doc_type: "company_cr", expires_on: plus(38) });
+      const r = await sb.from("documents").insert(docs); if (r.error) throw r.error;
+      await loadAll(); toast(t("sampleDone")); viewMain();
+    } catch (e) { fail(e); add.disabled = false; }
+  };
+  if (rm) rm.onclick = async () => {
+    const ids = S.emp.filter(e => e.full_name.startsWith(SAMPLE)).map(e => e.id);
+    const { error } = await sb.from("employees").delete().in("id", ids);
+    if (error) return fail(error);
+    await sb.from("documents").delete().eq("company_id", S.company.id).is("employee_id", null).eq("doc_type", "company_cr").is("notes", null);
+    await loadAll(); toast(t("sampleGone")); viewMain();
+  };
 }
 
 const docTypeOptions = (only) => (only || DOCS).map(k => `<option value="${k}">${esc(I[S.lang].docTypes[k])}</option>`).join("");
